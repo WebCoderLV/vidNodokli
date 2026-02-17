@@ -1,0 +1,5 @@
+@if (errorFromComponent().touched() && errorFromComponent().invalid()) {
+  @for (err of errorFromComponent().errors(); track err; let i = $index) {
+    <div style="color: red">Error Nr. {{ i + 1 }}: {{ err.message }}</div>
+  }
+}

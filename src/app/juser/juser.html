@@ -1,0 +1,31 @@
+<section>
+  <label>
+    User Name:
+    <input type="text" [formField]="userFromMainPage().userName" />
+    <app-error-validator [errorFromComponent]="userFromMainPage().userName()" />
+  </label>
+  <br />
+  <label>
+    Email:
+    <input type="text" [formField]="userFromMainPage().email" />
+    <app-error-validator [errorFromComponent]="userFromMainPage().email()" />
+  </label>
+  <h2>Children</h2>
+  @for (c of userFromMainPage().children; track c; let i = $index) {
+    <div>
+      <label>
+        Child Name:
+        <input type="text" [formField]="c.childName" />
+      </label>
+      <label>
+        Age:
+        <input type="number" [formField]="c.age" />
+      </label>
+      <button type="button" (click)="removeChild(i)">Remove</button>
+      <button type="button" (click)="addChild()">Add</button>
+    </div>
+  }
+  <div>
+    <button type="button" (click)="submitForm()">Submit</button>
+  </div>
+</section>
